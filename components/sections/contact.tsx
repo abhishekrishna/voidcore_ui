@@ -117,8 +117,8 @@ export default function ContactSection() {
           {/* Contact links */}
           {[
             {
-              href: "mailto:krishna@voidcore.in",
-              label: "krishna@voidcore.in",
+              href: "mailto:krishna_abhishek@outlook.com",
+              label: "krishna_abhishek@outlook.com",
               sublabel: "Email",
               icon: (
                 <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">

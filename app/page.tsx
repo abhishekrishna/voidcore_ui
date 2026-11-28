@@ -784,7 +784,15 @@ export default function HeroModern() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const ex = examples[active];
+  const [paused, setPaused] = useState(false);
 
+  useEffect(() => {
+    if (paused || reduce) return;
+    const id = setTimeout(() => {
+      setActive((a) => (a + 1) % examples.length);
+    }, 7000);
+    return () => clearTimeout(id);
+  }, [active, paused, reduce]);
   return (
     <div className="relative min-h-screen w-full bg-white dark:bg-[#0B0B0F] text-black dark:text-white overflow-hidden transition-colors duration-300">
       <Navbar />
@@ -858,6 +866,8 @@ export default function HeroModern() {
         <div
           className="w-full max-w-md lg:ml-auto"
           aria-label="Example: a messy input turned into a structured result"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
         >
           {/* Tabs */}
           <div className="mb-4">

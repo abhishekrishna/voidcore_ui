@@ -7,7 +7,7 @@ export type Solution = {
   industry: string;
   service: string;
   outcomes: string[];
-  stack: string[];
+  stack?: string[];
   process: { step: string; title: string; description: string }[];
   idealFor: string[];
   problems: { problem: string; solution: string }[];
@@ -15,6 +15,440 @@ export type Solution = {
 };
 
 export const solutions: Solution[] = [
+    // ───────────── New solutions for businesses in Bihar (added below) ─────────────
+{
+    slug: "whatsapp-order-management-purnia-bihar",
+    tag: "WhatsApp / Orders",
+    title: "WhatsApp Order Management in Purnia, Bihar",
+    description:
+      "Orders, payments and follow-ups from WhatsApp chats saved automatically. For wholesalers, distributors and traders in Purnia, Bhagalpur, Katihar and across Bihar.",
+    longDescription:
+      "Your field team sends orders on WhatsApp. Someone copies them into a register or Excel, and half the details get lost on the way. We read those messages and save them in one clean place: who ordered, what, how many, when it's needed, and when payment is due. Your team keeps using WhatsApp exactly as they do today.",
+    industry: "Wholesale / Distribution / Trading",
+    service: "WhatsApp Order Management",
+    outcomes: [
+      "Orders from WhatsApp saved automatically, with customer, quantity and delivery date",
+      "Payment due dates tracked, with reminders sent on time",
+      "One daily summary on your phone: orders in, pending deliveries, pending payments",
+      "No new app for your team to learn",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "We see how orders reach you today",
+        description: "A short call and a look at a few real chats and your register or sheet. We tell you honestly what can be automated.",
+      },
+      {
+        step: "02",
+        title: "We set it up on your real orders",
+        description: "A working version in days, tested on your own messages, not sample data. You tell us what looks wrong and we fix it.",
+      },
+      {
+        step: "03",
+        title: "Your team starts using it",
+        description: "A quick walkthrough in Hindi or English. The system and data are yours, and we stay reachable on WhatsApp.",
+      },
+    ],
+    idealFor: [
+      "Wholesalers and distributors with field staff taking orders on WhatsApp",
+      "Dealers of FMCG, hardware, medicines, agri inputs and building material",
+      "Maize, makhana and rice traders handling many small buyers",
+      "Owners who are tired of chasing payments from memory",
+    ],
+    problems: [
+      {
+        problem: "Orders come in on ten chats and some get missed",
+        solution: "Every order is picked up from the message and saved in one list, so nothing depends on someone scrolling back.",
+      },
+      {
+        problem: "Entering orders into a register or Excel takes hours",
+        solution: "The details are filled in for you. Your staff only check and confirm.",
+      },
+      {
+        problem: "Payments are 'next week' and then nobody remembers",
+        solution: "Each due date is tracked and a reminder goes out when it's time.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you work with businesses in Purnia?",
+        answer: "Yes. We're based in Purnia and also work with businesses in Bhagalpur, Katihar, Kishanganj, Araria, Saharsa and the rest of Bihar. We can meet in person or work remotely.",
+      },
+      {
+        question: "Will my staff have to change how they send orders?",
+        answer: "No. They keep sending orders on WhatsApp the way they do now. The saving happens in the background.",
+      },
+      {
+        question: "Can it understand Hindi and mixed Hindi-English messages?",
+        answer: "Yes. Messages written the way people actually type, in Hindi, English or a mix, are handled.",
+      },
+      {
+        question: "Who owns the data?",
+        answer: "You do. Your orders and customer records stay with you.",
+      },
+    ],
+  },
+  {
+    slug: "business-automation-bhagalpur-purnia",
+    tag: "Automation",
+    title: "Business Automation in Bhagalpur & Purnia",
+    description:
+      "We replace repeated manual work like data entry, reports, reminders and approvals with simple systems that run by themselves. Serving Bhagalpur, Purnia, Katihar and Bihar.",
+    longDescription:
+      "If someone on your team copies the same data from one place to another every day, that's a job a computer should do. We find the repetitive work in your business and automate it: daily reports, reminders, approvals, stock checks, anything that eats hours and adds nothing. We start with one task, show it working, and only then do more.",
+    industry: "Manufacturing / Trading / Services",
+    service: "Business Automation",
+    outcomes: [
+      "Daily and weekly reports made and sent without anyone building them",
+      "Reminders, approvals and follow-ups that go out on their own",
+      "Data moved between sheets, forms and WhatsApp with no copy-paste",
+      "Alerts on your phone when stock, prices or listings change on a site you watch",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "We find the time-wasters",
+        description: "We sit with you or your staff and list the tasks that repeat every day. Then we pick the one that saves the most time.",
+      },
+      {
+        step: "02",
+        title: "We automate that one task first",
+        description: "You see it working on real data within days. If it's useful, we move to the next one. If not, you've lost very little.",
+      },
+      {
+        step: "03",
+        title: "We hand it over",
+        description: "Your team gets a simple walkthrough. If something breaks or changes, you message us and we fix it.",
+      },
+    ],
+    idealFor: [
+      "Rice mills, cold storage and small factories tracking stock and dispatch",
+      "Offices spending hours every week on Excel reports",
+      "Businesses that check supplier or competitor websites by hand",
+      "Owners who want a working fix, not a long IT project",
+    ],
+    problems: [
+      {
+        problem: "Your accountant or staff rebuilds the same report every week",
+        solution: "The report is generated automatically from your data and sent to you on schedule.",
+      },
+      {
+        problem: "Approvals and reminders get stuck in calls and chats",
+        solution: "Requests are routed to the right person with reminders until they're done.",
+      },
+      {
+        problem: "You keep refreshing a website to check stock, price or a new listing",
+        solution: "A bot watches it and sends you a message the moment something changes.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you offer business automation in Bhagalpur?",
+        answer: "Yes. We work with businesses in Bhagalpur, Purnia and across Bihar, in person or remotely.",
+      },
+      {
+        question: "We're a small business. Is this too much for us?",
+        answer: "No. Most of our work starts with one small task, like a daily report or reminders, and grows only if it helps.",
+      },
+      {
+        question: "How soon can we see something working?",
+        answer: "A simple automation can be working in a few days. Bigger ones take a few weeks. We'll tell you which one yours is after the first call.",
+      },
+      {
+        question: "What if our process changes later?",
+        answer: "Message us. Small changes are usually quick, and we'll tell you upfront if something needs more work.",
+      },
+    ],
+  },
+  {
+    slug: "document-data-entry-automation-bihar",
+    tag: "Documents",
+    title: "Document & Data Entry Automation in Bihar",
+    description:
+      "Bills, invoices, forms and reports read and entered automatically, with search across all your files. For offices, clinics, schools and firms in Purnia, Bhagalpur and Bihar.",
+    longDescription:
+      "Piles of bills, forms and PDFs, and someone typing them into a sheet all day. We read your documents, pull out the details you need, and put them in a sheet or system. You can also search all your old files by just asking, like 'show me Sharma Traders' last three invoices' or 'which contracts end this year'.",
+    industry: "Offices / Clinics / Schools / Firms",
+    service: "Document Automation",
+    outcomes: [
+      "Details from bills, invoices and forms entered into a sheet automatically",
+      "Search across all your PDFs, scans and files by asking in plain words",
+      "Contract and renewal dates picked out, with a reminder before they end",
+      "Less manual typing, fewer mistakes",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "We look at your documents",
+        description: "You show us the kinds of files you handle and what you need from them. We tell you what's realistic.",
+      },
+      {
+        step: "02",
+        title: "We set it up and test it on your files",
+        description: "We run it on real documents, check the results with you, and fix mistakes before it goes live.",
+      },
+      {
+        step: "03",
+        title: "Your team uses it every day",
+        description: "A short walkthrough, and we stay available for changes. Your documents stay in your accounts.",
+      },
+    ],
+    idealFor: [
+      "CA, accounting and tax offices handling bills and returns",
+      "Clinics, nursing homes and diagnostic centres with patient paperwork",
+      "Schools and coaching institutes with fee and admission records",
+      "Builders, dealers and firms with piles of contracts and invoices",
+    ],
+    problems: [
+      {
+        problem: "Staff type bill and form details into Excel all day",
+        solution: "The details are read from the document and filled in. Your staff just check them.",
+      },
+      {
+        problem: "Finding an old paper or PDF means asking around",
+        solution: "Search all your files in one place by name, date or what's written inside.",
+      },
+      {
+        problem: "Contract renewals and due dates get missed",
+        solution: "Dates are picked out of the documents and you get a reminder in time.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you do data entry automation in Purnia and Bhagalpur?",
+        answer: "Yes. We work with offices and businesses in Purnia, Bhagalpur and across Bihar.",
+      },
+      {
+        question: "Can it read scanned papers and photos?",
+        answer: "Yes, in most cases. Very blurry or handwritten pages may need a quick check by your staff, and we'll tell you upfront how well it does on your files.",
+      },
+      {
+        question: "Are our documents safe?",
+        answer: "Your files stay in your own accounts and we only work with what you give us access to. We can explain exactly where everything is kept before you decide.",
+      },
+      {
+        question: "Does it work with Hindi documents?",
+        answer: "Yes. We test it on your actual documents first so you can see how it handles your language and formats.",
+      },
+    ],
+  },
+  {
+    slug: "ai-automation-company-purnia-bihar",
+    tag: "AI / Local",
+    title: "AI Automation Company in Purnia, Bihar",
+    description:
+      "A Purnia-based team that builds practical AI tools for businesses and startups in Bihar. Customer replies, reports, lead handling and more, working in days.",
+    longDescription:
+      "We're a small team in Purnia that builds AI tools which do real work for your business: answering common customer questions, sorting enquiries, writing first drafts, preparing reports. No big-company pricing, no jargon. We start with one job, make it work, then you decide what's next.",
+    industry: "Startups / SMEs / Local businesses",
+    service: "AI Automation",
+    outcomes: [
+      "A WhatsApp or website assistant that answers common customer questions, in Hindi and English",
+      "Enquiries sorted and followed up without someone watching the inbox all day",
+      "Reports and summaries written for you from your own data",
+      "A working first version in days, not months",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Tell us the job you want off your plate",
+        description: "On a call or on WhatsApp. If AI isn't the right fix, we'll say so.",
+      },
+      {
+        step: "02",
+        title: "We build a small working version",
+        description: "You try it with real questions or real data and tell us what's wrong. We fix it until it's reliable.",
+      },
+      {
+        step: "03",
+        title: "You run it, we support it",
+        description: "You get the code and the accounts. We stay reachable if something needs changing.",
+      },
+    ],
+    idealFor: [
+      "Local businesses with the same customer questions every day",
+      "Startups in Bihar that want to do more without hiring more",
+      "Coaching institutes, clinics and shops with heavy WhatsApp traffic",
+      "Founders who want a working tool, not a presentation",
+    ],
+    problems: [
+      {
+        problem: "Customers ask the same ten questions and someone answers each one by hand",
+        solution: "An assistant answers the common ones instantly and passes the tricky ones to you.",
+      },
+      {
+        problem: "Enquiries sit unanswered because everyone is busy",
+        solution: "Every enquiry gets a first reply and a follow-up, so you don't lose leads.",
+      },
+      {
+        problem: "You think AI is only for big companies in big cities",
+        solution: "We build small, practical tools sized for a local business, and we're a call or a visit away.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there an AI automation company in Purnia?",
+        answer: "Yes. Voidcore is based in Purnia and works with businesses and startups across Bihar and the rest of India.",
+      },
+      {
+        question: "Do I need technical knowledge?",
+        answer: "No. You tell us the problem in plain words. We handle everything else and explain it simply.",
+      },
+      {
+        question: "How much does it cost?",
+        answer: "It depends on the job. Book a short call, tell us what you need, and we'll give you a clear price before any work starts.",
+      },
+      {
+        question: "Can you work in Hindi?",
+        answer: "Yes. Calls, walkthroughs and handover can all be in Hindi or English.",
+      },
+    ],
+  },
+  {
+    slug: "ecommerce-automation-bihar",
+    tag: "Ecommerce",
+    title: "Ecommerce Automation for Online Sellers in Bihar",
+    description:
+      "Automatic replies, stock alerts and order updates for online sellers and shops in Purnia, Bhagalpur and Bihar. Spend less time on support and more on selling.",
+    longDescription:
+      "Selling online means answering the same questions all day: where's my order, do you have this in blue, what's your return policy. We set up automatic replies for the common ones, alert you when stock is low, and keep customers updated on their orders. You handle the sales, not the repeat questions.",
+    industry: "Online sellers / D2C / Retail shops",
+    service: "Ecommerce Automation",
+    outcomes: [
+      "Instant replies to common customer questions on WhatsApp and your store",
+      "Alerts when a product is running low or out of stock",
+      "Order and delivery updates sent to customers automatically",
+      "Price and stock changes on other sites watched for you",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "We look at what eats your day",
+        description: "Your most common customer questions, your stock process and where orders get stuck.",
+      },
+      {
+        step: "02",
+        title: "We set up replies and alerts",
+        description: "Using your own products, prices and policies, so answers are correct from day one.",
+      },
+      {
+        step: "03",
+        title: "You take over, with us behind you",
+        description: "Anything tricky comes to you with the full chat. We adjust things as your store grows.",
+      },
+    ],
+    idealFor: [
+      "Online sellers on Shopify, WooCommerce, Instagram and WhatsApp",
+      "Retail shops in Bihar starting to sell online",
+      "Sellers who lose time answering 'is it available?' all day",
+      "Owners managing stock across more than one place",
+    ],
+    problems: [
+      {
+        problem: "Half your day goes into answering the same customer messages",
+        solution: "Common questions get instant, correct answers. Only the unusual ones reach you.",
+      },
+      {
+        problem: "You find out something is out of stock after customers have ordered it",
+        solution: "You get an alert before it runs out, and can restock in time.",
+      },
+      {
+        problem: "Customers keep asking where their order is",
+        solution: "They get updates on their own, so they stop asking.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you help online sellers in Bihar?",
+        answer: "Yes. We work with sellers and shops in Purnia, Bhagalpur and across Bihar.",
+      },
+      {
+        question: "Which platforms do you work with?",
+        answer: "Shopify and WooCommerce, plus WhatsApp-based and custom stores. Tell us what you use and we'll confirm.",
+      },
+      {
+        question: "What if the automatic reply gets it wrong?",
+        answer: "It only answers what it's sure about and passes the rest to you with the full conversation. We also review mistakes with you and fix them.",
+      },
+      {
+        question: "Can I try it on a small part of my store first?",
+        answer: "Yes, and we recommend it. We usually start with one thing, like order status replies, and add more once you trust it.",
+      },
+    ],
+  },
+  {
+    slug: "crm-software-small-business-bihar",
+    tag: "CRM / Follow-ups",
+    title: "CRM Software for Small Businesses in Bihar",
+    description:
+      "Keep every lead, customer and follow-up in one place. Simple CRM for clinics, coaching institutes, dealers and builders in Purnia, Bhagalpur and Bihar.",
+    longDescription:
+      "Leads live in a notebook, customers live in WhatsApp, and follow-ups live in someone's memory. We set up a simple CRM that puts it all in one place and reminds you who to call and when. It works with how you already talk to customers, so there's no heavy software to learn.",
+    industry: "Clinics / Coaching / Dealers / Real estate",
+    service: "CRM Setup",
+    outcomes: [
+      "Every enquiry and customer in one list, with the full history",
+      "Follow-up reminders so no lead goes cold",
+      "Messages from WhatsApp saved against the right customer",
+      "A simple view of who's interested, who's paid and who needs a call",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "We learn how you sell",
+        description: "Where your leads come from, how you follow up, and where things get dropped.",
+      },
+      {
+        step: "02",
+        title: "We set up a CRM that fits",
+        description: "Simple, in your language, with only the fields you need. We move your existing contacts in.",
+      },
+      {
+        step: "03",
+        title: "Your team starts using it",
+        description: "A walkthrough for your staff, then we check in after the first weeks and tune it.",
+      },
+    ],
+    idealFor: [
+      "Coaching institutes handling admissions enquiries",
+      "Clinics and hospitals booking and following up patients",
+      "Property dealers, builders and car or bike showrooms",
+      "Any business where a missed follow-up means a lost customer",
+    ],
+    problems: [
+      {
+        problem: "Leads are scattered across notebooks, phones and chats",
+        solution: "Everything is saved in one place, so anyone on your team can see the full picture.",
+      },
+      {
+        problem: "Follow-ups get forgotten and customers go to someone else",
+        solution: "The system reminds you who to call and when, every day.",
+      },
+      {
+        problem: "When a staff member leaves, their customers leave with them",
+        solution: "Customer history stays in your system, not in someone's phone.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you provide CRM software for small businesses in Purnia?",
+        answer: "Yes. We set up simple CRMs for businesses in Purnia, Bhagalpur and across Bihar.",
+      },
+      {
+        question: "Do we need to change the CRM we already use?",
+        answer: "No. If you already use one, we can add reminders and automation to it. If you don't, we'll set up something simple.",
+      },
+      {
+        question: "Will my staff find it hard to use?",
+        answer: "We keep it simple on purpose and train your team in Hindi or English.",
+      },
+      {
+        question: "Can you move my old customer list into it?",
+        answer: "Yes. Send us your sheet, notebook photos or contact exports and we'll bring them in.",
+      },
+    ],
+  },
+
   {
     slug: "ai-document-intelligence-systems",
     tag: "AI / RAG",
@@ -453,6 +887,10 @@ export const solutions: Solution[] = [
       },
     ],
   },
+
+
+
+  
 ];
 
 export function getSolutionBySlug(slug: string): Solution | undefined {

@@ -176,24 +176,29 @@ export default async function SolutionPage({
                 </ul>
  
                 {/* Stack pills inside card */}
-                <div className="mt-8 pt-6 border-t border-black/8 dark:border-white/8">
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-black/30 dark:text-white/30 mb-3">
-                    Stack
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {solution.stack.map((tech) => (
-                      <span key={tech}
-                        className="text-xs px-2.5 py-1 rounded-lg
-                                   border border-black/8 dark:border-white/8
-                                   bg-black/[0.03] dark:bg-white/[0.03]
-                                   color: var(--vc-ink2">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+         {solution.stack && solution.stack.length > 0 && (
+  <div className="mt-8 pt-6 border-t border-black/8 dark:border-white/8">
+    <p className="text-[10px] uppercase tracking-[0.18em] text-black/30 dark:text-white/30 mb-3">
+      Stack
+    </p>
+    <div className="flex flex-wrap gap-2">
+      {solution.stack.map((tech) => (
+        <span
+          key={tech}
+          className="text-xs px-2.5 py-1 rounded-lg
+                     border border-black/8 dark:border-white/8
+                     bg-black/[0.03] dark:bg-white/[0.03]
+                     text-[color:var(--vc-ink2)]"
+        >
+          {tech}
+        </span>
+      ))}
+    </div>
+  </div>
+)}
                 </div>
               </div>
-            </div>
+           
           </div>
         </section>
  

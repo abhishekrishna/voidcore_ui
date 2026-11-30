@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import BlogsSection from "@/components/sections/blogs_card";
@@ -35,11 +35,23 @@ const quotes = [
   },
 ];
 
-// Demo examples: the problem comes in on the left. The result is drawn per key by OutputVisual.
+// Each example drives the headline, the line under it, the left card and the right scene.
 const examples = [
+  {
+    key: "orders",
+    tab: "Orders",
+    headline: "Orders come on WhatsApp. Someone retypes them in Excel.",
+    sub: "We read the message and save the order in your sheet, with the delivery day and payment date already filled in.",
+    source: "WhatsApp · Amit (field team)",
+    meta: "6:42 pm",
+    text: "raj ji se mile sharma traders pe. 40 carton large pack chahiye guruwar tak. payment agle hafte denge abhi nahi. new pack blue mein aata hai kya pooch rahe the",
+    status: "Saved to your sheet",
+  },
   {
     key: "tenders",
     tab: "Tenders",
+    headline: "You missed a tender because nobody checked the portal.",
+    sub: "A bot watches the portals and sends matching tenders to your WhatsApp, with the last date and EMD.",
     source: "Govt tender portal",
     meta: "9:02 am",
     text: "New tender: Supply of office furniture, District Magistrate office, Purnia. Last date to apply 18 Dec, 3 pm. EMD ₹40,000. Tender fee ₹1,000.",
@@ -48,22 +60,18 @@ const examples = [
   {
     key: "stock",
     tab: "Stock",
+    headline: "Refreshing a supplier's page all day to see if it's back?",
+    sub: "A bot checks the page every couple of minutes and messages you the moment it's in stock or the price drops.",
     source: "Supplier website",
     meta: "Checked 2 min ago",
     text: "1.5 ton split AC. Status changed from Out of stock to In stock. Price ₹34,990, down from ₹37,490.",
     status: "Alert sent",
   },
-    {
-    key: "orders",
-    tab: "Orders",
-    source: "WhatsApp · Amit (field team)",
-    meta: "6:42 pm",
-    text: "raj ji se mile sharma traders pe. 40 carton large pack chahiye guruwar tak. payment agle hafte denge abhi nahi. new pack blue mein aata hai kya pooch rahe the",
-    status: "Saved to your sheet",
-  },
   {
     key: "calls",
     tab: "Calls",
+    headline: "Good call. By evening, nobody remembers what was agreed.",
+    sub: "We turn the call into a short summary and a next step, saved in your CRM before the rep is home.",
     source: "Sales call · Neha",
     meta: "4 min",
     text: "Spoke to Kabir at Apex Logistics. They're rolling out to the Pune team first, about 25 seats. Budget sits with Meera, who's back on the 12th. He wants pricing before then.",
@@ -72,6 +80,8 @@ const examples = [
   {
     key: "bills",
     tab: "Bills",
+    headline: "Bills in a pile. Due dates in your head.",
+    sub: "Photos of bills become rows in your sheet, with a reminder before each one is due.",
     source: "Supplier invoice · photo",
     meta: "Received 3:15 pm",
     text: "Invoice 4471, Om Agro Traders, 12 Nov. 50 bags urea at ₹266 each, GST 5%. Payable within 30 days.",
@@ -80,6 +90,8 @@ const examples = [
   {
     key: "enquiries",
     tab: "Enquiries",
+    headline: "A customer wrote at 7 pm. You replied next morning.",
+    sub: "Every enquiry gets a reply on WhatsApp in seconds, and a call task is waiting for you in the morning.",
     source: "Website form · Coaching institute",
     meta: "7:10 pm",
     text: "Name: Pooja Kumari. Class 11, PCM. Purnia. Want a demo class this week, please call after 5 pm.",
@@ -88,10 +100,42 @@ const examples = [
   {
     key: "dealer",
     tab: "Dealer page",
+    headline: "Twenty dealers ask the same three questions every day.",
+    sub: "Put your rates and stock on a page they can open themselves. Orders go straight to your sheet.",
     source: "Dealer calls · Monday morning",
     meta: "20 calls",
     text: "Rate kya chal raha hai? Stock hai ki nahi? Kal tak mil jayega? Same three questions from 20 dealers, every single morning.",
     status: "Replaced by a page",
+  },
+  {
+    key: "support",
+    tab: "Support bot",
+    headline: "“Where is my order?” Asked forty times a day.",
+    sub: "A WhatsApp bot answers the common questions in Hindi or English and hands the rest to you with the chat attached.",
+    source: "WhatsApp · Customer",
+    meta: "11:20 am",
+    text: "mera order kahan hai? #1182. do din ho gaye abhi tak nahi aaya",
+    status: "Answered by the bot",
+  },
+  {
+    key: "report",
+    tab: "Daily report",
+    headline: "You only learn how the day went when you ask.",
+    sub: "At 8 pm one message arrives: today's sales, pending payments, and what's running low.",
+    source: "Register, payment diary, stock sheet",
+    meta: "8:00 pm",
+    text: "Evening. Sales are in the register, payments in a diary, stock in a sheet. Three places to check, and one tired owner doing the sums.",
+    status: "Sent every evening",
+  },
+  {
+    key: "email",
+    tab: "Email",
+    headline: "A quote request sits in your inbox for three days.",
+    sub: "We read incoming emails, pull out what they want, add it to your sheet and leave a draft reply ready.",
+    source: "Email · Singh Constructions",
+    meta: "11:48 am",
+    text: "Subject: Quotation for 200 bags cement. Sir, please send your rate for 200 bags PPC cement, delivery at our Katihar site by Friday. Regards, Rakesh Singh",
+    status: "Added to sheet, draft ready",
   },
 ];
 
@@ -113,6 +157,9 @@ const outLabels: Record<string, string> = {
   bills: "Your payables",
   enquiries: "Your leads",
   dealer: "Your dealer page",
+  support: "Customer chat",
+  report: "On your WhatsApp",
+  email: "Your inbox",
 };
 
 const rise = (reduce: boolean | null, delay = 0) => ({
@@ -757,6 +804,174 @@ function DealerView({ reduce }: R) {
   );
 }
 
+/* Support bot: a customer asks, the bot answers, a hard one is passed to you */
+function SupportBotView({ reduce }: R) {
+  const step = useStep([1300, 2600, 3700], reduce);
+  const bubble = "max-w-[88%] rounded-lg p-2.5 text-[13px] leading-snug shadow-sm";
+  return (
+    <div className={`overflow-hidden rounded-lg border ${line}`}>
+      <div className="flex items-center gap-3 bg-[#008069] px-3 py-2.5 text-white">
+        <div className="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-xs font-semibold">S</div>
+        <div className="leading-tight">
+          <p className="text-sm font-medium">Your shop</p>
+          <p className="text-[11px] text-white/80">{step < 1 ? "typing…" : "online"}</p>
+        </div>
+      </div>
+      <div className="min-h-[15rem] space-y-2 bg-[#efeae2] p-3 dark:bg-[#0b141a]">
+        <div className={`${bubble} rounded-tl-none bg-white text-black/85 dark:bg-[#202c33] dark:text-white/85`}>
+          Mera order kahan hai? #1182
+        </div>
+        {step < 1 ? (
+          <div className="ml-auto w-fit rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 dark:bg-[#005c4b]">
+            <Dots reduce={reduce} />
+          </div>
+        ) : (
+          <motion.div
+            {...rise(reduce)}
+            className={`${bubble} ml-auto rounded-tr-none bg-[#d9fdd3] text-black/85 dark:bg-[#005c4b] dark:text-white/90`}
+          >
+            Aapka order #1182 dispatch ho gaya hai. Kal shaam tak pahunch jayega.
+          </motion.div>
+        )}
+        {step >= 2 && (
+          <motion.div
+            {...rise(reduce)}
+            className={`${bubble} rounded-tl-none bg-white text-black/85 dark:bg-[#202c33] dark:text-white/85`}
+          >
+            Product damaged aaya hai, refund chahiye
+          </motion.div>
+        )}
+        {step >= 3 && (
+          <motion.div
+            {...rise(reduce)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[12px] text-amber-700 dark:text-amber-300"
+          >
+            <Bell className="h-3 w-3" />
+            Passed to you with the full chat
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* Daily report: one WhatsApp message with the day's numbers */
+function ReportView({ reduce }: R) {
+  const items = [
+    ["Sales today", "₹1,42,500 (23 orders)"],
+    ["Payments pending", "₹86,000 from 7 customers"],
+    ["Running low", "Large pack, 12 cartons left"],
+    ["Tomorrow", "3 deliveries, 2 follow-ups"],
+  ];
+  return (
+    <div className={`overflow-hidden rounded-lg border ${line}`}>
+      <div className="flex items-center gap-3 bg-[#008069] px-3 py-2.5 text-white">
+        <div className="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-xs font-semibold">D</div>
+        <div className="leading-tight">
+          <p className="text-sm font-medium">Daily summary</p>
+          <p className="text-[11px] text-white/80">Owner</p>
+        </div>
+      </div>
+      <div className="min-h-[15rem] bg-[#efeae2] p-3 dark:bg-[#0b141a]">
+        <motion.div
+          {...rise(reduce, 0.3)}
+          className="max-w-[92%] rounded-lg rounded-tl-none bg-white p-3 text-[13px] leading-snug text-black/85 shadow-sm dark:bg-[#202c33] dark:text-white/85"
+        >
+          <p className="font-semibold">{"Good evening. Here's today."}</p>
+          <div className="mt-2 space-y-1.5">
+            {items.map(([l, v], i) => (
+              <motion.div key={l} {...rise(reduce, 0.8 + i * 0.4)}>
+                <p className="text-[11px] text-black/50 dark:text-white/50">{l}</p>
+                <p className="font-medium">{v}</p>
+              </motion.div>
+            ))}
+          </div>
+          <p className="mt-2 text-right text-[10px] text-black/45 dark:text-white/45">8:00 pm</p>
+        </motion.div>
+        <motion.div
+          {...fadeIn(reduce, 2.7)}
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-2.5 py-1 text-[12px] text-indigo-700 dark:text-indigo-300"
+        >
+          <Bell className="h-3 w-3" />
+          Sent every day at 8 pm
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/* Email: a request arrives, details are pulled out, a reply is drafted */
+function EmailView({ reduce }: R) {
+  const step = useStep([1100, 2300], reduce);
+  const fields = [
+    ["Customer", "Singh Constructions"],
+    ["Item", "200 bags PPC cement"],
+    ["Deliver to", "Katihar site"],
+    ["Needed by", "Friday"],
+  ];
+  return (
+    <div className="space-y-3">
+      <motion.div {...rise(reduce, 0.1)} className={`rounded-lg border ${line} p-3`}>
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-8 w-8 place-items-center rounded-full bg-indigo-500/15 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            RS
+          </div>
+          <div className="min-w-0 leading-tight">
+            <p className="text-sm font-medium">Rakesh Singh</p>
+            <p className="truncate text-[11px] text-black/55 dark:text-white/55">
+              Quotation for 200 bags cement
+            </p>
+          </div>
+          <span className="ml-auto shrink-0 text-[11px] text-black/45 dark:text-white/45">11:48 am</span>
+        </div>
+      </motion.div>
+
+      {step < 1 ? (
+        <div className="flex items-center gap-2 text-xs text-black/55 dark:text-white/55">
+          <Dots reduce={reduce} />
+          <span>Reading the email</span>
+        </div>
+      ) : (
+        <motion.div
+          {...rise(reduce)}
+          className={`rounded-xl border border-dashed ${line} bg-black/[0.02] p-3 dark:bg-white/[0.03]`}
+        >
+          <p className="text-[11px] text-black/50 dark:text-white/50">Added to your quotes sheet</p>
+          <div className="mt-2 space-y-1.5">
+            {fields.map(([l, v], i) => (
+              <motion.div
+                key={l}
+                {...rise(reduce, i * 0.12)}
+                className="flex items-center gap-2 text-[13px]"
+              >
+                <Tick reduce={reduce} delay={i * 0.12 + 0.1} />
+                <span className="w-20 shrink-0 text-black/55 dark:text-white/55">{l}</span>
+                <span className="font-medium">{v}</span>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
+      {step >= 2 && (
+        <motion.div {...rise(reduce)} className={`rounded-lg border ${line} p-3`}>
+          <p className="text-[11px] text-black/50 dark:text-white/50">
+            Draft reply · waiting for your OK
+          </p>
+          <p className="mt-1.5 text-[13px] leading-snug">
+            Dear Rakesh ji, thank you for your enquiry. We can deliver 200 bags to your Katihar
+            site by Friday. Quotation attached.
+          </p>
+          <div className="mt-2.5 flex gap-2 text-xs font-semibold">
+            <span className="rounded-md bg-indigo-600 px-3 py-1.5 text-white">Approve and send</span>
+            <span className={`rounded-md border ${line} px-3 py-1.5`}>Edit</span>
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
 function OutputVisual({ k, reduce }: { k: string; reduce: boolean | null }) {
   switch (k) {
     case "orders":
@@ -773,6 +988,12 @@ function OutputVisual({ k, reduce }: { k: string; reduce: boolean | null }) {
       return <EnquiryView reduce={reduce} />;
     case "dealer":
       return <DealerView reduce={reduce} />;
+    case "support":
+      return <SupportBotView reduce={reduce} />;
+    case "report":
+      return <ReportView reduce={reduce} />;
+    case "email":
+      return <EmailView reduce={reduce} />;
     default:
       return null;
   }
@@ -783,9 +1004,10 @@ function OutputVisual({ k, reduce }: { k: string; reduce: boolean | null }) {
 export default function HeroModern() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const ex = examples[active];
   const [paused, setPaused] = useState(false);
+  const ex = examples[active];
 
+  // Move to the next example every 7 seconds. Pauses on hover and with reduced motion.
   useEffect(() => {
     if (paused || reduce) return;
     const id = setTimeout(() => {
@@ -793,25 +1015,41 @@ export default function HeroModern() {
     }, 7000);
     return () => clearTimeout(id);
   }, [active, paused, reduce]);
+
   return (
     <div className="relative min-h-screen w-full bg-white dark:bg-[#0B0B0F] text-black dark:text-white overflow-hidden transition-colors duration-300">
       <Navbar />
 
-      <section className="mx-auto max-w-6xl px-6 pt-28 md:pt-40 pb-20 grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center">
+      <section
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="mx-auto max-w-6xl px-6 pt-28 md:pt-40 pb-20 grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center"
+      >
         {/* Left */}
         <div>
           <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
-            AI Systems Studio
+            AI automation studio · Purnia, Bihar
           </p>
 
-          <h1 className={`${display.className} mt-4 text-4xl md:text-[3.5rem] font-semibold leading-[1.08] tracking-[-0.02em] max-w-xl text-balance`}>
-            Your business runs on information. Almost none of it is structured.
-          </h1>
-
-          <p className="mt-6 text-lg text-black/65 dark:text-white/65 max-w-md leading-relaxed">
-            Emails, calls, documents. We turn them into something your team can
-            search and use.
-          </p>
+          {/* Headline and sub change with the selected example */}
+          <div className="mt-4 min-h-[17.5rem]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={ex.key}
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <h1 className={`${display.className} text-4xl md:text-[3rem] font-semibold leading-[1.1] tracking-[-0.02em] max-w-xl text-balance`}>
+                  {ex.headline}
+                </h1>
+                <p className="mt-6 text-lg text-black/65 dark:text-white/65 max-w-md leading-relaxed">
+                  {ex.sub}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
@@ -866,8 +1104,6 @@ export default function HeroModern() {
         <div
           className="w-full max-w-md lg:ml-auto"
           aria-label="Example: a messy input turned into a structured result"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
         >
           {/* Tabs */}
           <div className="mb-4">

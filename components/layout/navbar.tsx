@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, Moon, Sun, FileSearch } from "lucide-react";
+import { Menu, X, Moon, Sun, FileSearch, BellRing } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "@/components/theme-provider";
+
+const STOCK_ALERT_URL = "https://abhishek-stock-alert.fly.dev";
 
 const navLinks = [
   { label: "Work", href: "/#work" },
@@ -41,7 +43,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1 text-sm pr-4">
+          <nav className="hidden lg:flex items-center gap-1 text-sm pr-4">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -56,6 +58,28 @@ export default function Navbar() {
             ))}
 
             <span className="mx-1 text-black/15 dark:text-white/15 text-xs select-none">|</span>
+
+            {/* Stock Alert pill — Telegram stock alert bot */}
+            <Link
+              href={STOCK_ALERT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="relative mr-2 flex items-center gap-1.5 px-3 py-2
+                         text-black/70 dark:text-white/70 text-xs
+                         border border-black/10 dark:border-white/10
+                         rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.05]
+                         transition-all group"
+            >
+              <BellRing className="h-3.5 w-3.5 text-black/40 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-colors" />
+              Stock Alert
+              <span className="absolute -top-2 -right-2
+                               bg-emerald-600 text-white
+                               text-[9px] font-bold leading-none
+                               px-1.5 py-0.5 rounded-full
+                               shadow-sm">
+                free
+              </span>
+            </Link>
 
             {/* Studio pill — now with "New" badge */}
             <Link
@@ -112,7 +136,7 @@ export default function Navbar() {
           </nav>
 
           {/* Mobile controls */}
-          <div className="md:hidden flex items-center gap-2 pr-4">
+          <div className="lg:hidden flex items-center gap-2 pr-4">
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg bg-black/[0.05] dark:bg-white/[0.05]
@@ -134,7 +158,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {open && (
-          <div className="md:hidden mt-2 px-5 py-5 rounded-2xl
+          <div className="lg:hidden mt-2 px-5 py-5 rounded-2xl
                           bg-white/90 dark:bg-[#0B0B0F]/95
                           border border-color: var(--vc-border)
                           shadow-xl shadow-black/10 dark:shadow-black/30
@@ -157,10 +181,32 @@ export default function Navbar() {
 
             <div className="border-t border-color: var(--vc-border) my-2" />
 
-           <Link
+            <Link
+              href={STOCK_ALERT_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="relative mt-2 flex items-center gap-1.5 px-3 py-2
+                         text-black/70 dark:text-white/70 text-xs
+                         border border-black/10 dark:border-white/10
+                         rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.05]
+                         transition-all group"
+            >
+              <BellRing className="h-3.5 w-3.5 text-black/40 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-colors" />
+              Stock Alert
+              <span className="absolute -top-2 -right-2
+                               bg-emerald-600 text-white
+                               text-[9px] font-bold leading-none
+                               px-1.5 py-0.5 rounded-full
+                               shadow-sm">
+                free
+              </span>
+            </Link>
+
+            <Link
               href="https://app.voidcore.in/"
               target="_blank"
-              className="relative flex items-center gap-1.5 px-3 py-2
+              className="relative mt-3 mb-1 flex items-center gap-1.5 px-3 py-2
                          text-black/70 dark:text-white/70 text-xs
                          border border-black/10 dark:border-white/10
                          rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.05]

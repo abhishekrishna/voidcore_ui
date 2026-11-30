@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Voidcore",
+  "name": "voidcore",
   "url": "https://voidcore.in",
   "logo": "https://voidcore.in/logo.png",
   "description": "AI systems engineering studio building production-grade RAG platforms, SaaS architecture, and workflow automation.",

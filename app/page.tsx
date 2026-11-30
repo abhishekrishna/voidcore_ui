@@ -1079,7 +1079,7 @@ export default function HeroModern() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={PHOTO_URL}
-                alt="Abhishek, founder of Voidcore"
+                alt="Abhishek, founder of voidcore"
                 className="h-10 w-10 shrink-0 rounded-full object-cover"
               />
             ) : (

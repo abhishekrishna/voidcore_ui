@@ -1004,27 +1004,23 @@ function OutputVisual({ k, reduce }: { k: string; reduce: boolean | null }) {
 export default function HeroModern() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // const [paused, setPaused] = useState(false);
   const ex = examples[active];
 
   // Move to the next example every 7 seconds. Pauses on hover and with reduced motion.
   useEffect(() => {
-    if (paused || reduce) return;
+    if (reduce) return;
     const id = setTimeout(() => {
       setActive((a) => (a + 1) % examples.length);
     }, 7000);
     return () => clearTimeout(id);
-  }, [active, paused, reduce]);
+  }, [active, reduce]);
 
   return (
     <div className="relative min-h-screen w-full bg-white dark:bg-[#0B0B0F] text-black dark:text-white overflow-hidden transition-colors duration-300">
       <Navbar />
 
-      <section
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        className="mx-auto max-w-6xl px-6 pt-28 md:pt-40 pb-20 grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center"
-      >
+    <section className="mx-auto max-w-6xl px-6 pt-28 md:pt-40 pb-20 grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center">
         {/* Left */}
         <div>
           <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">

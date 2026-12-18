@@ -454,7 +454,7 @@ function StockView({ reduce }: R) {
               <span className="grid h-5 w-5 place-items-center rounded-md bg-indigo-500 text-[10px] font-bold text-white">
                 S
               </span>
-              <span>Stock alert</span>
+              <span>ReStock Radar</span>
               <span className="ml-auto">now</span>
             </div>
             <p className="mt-2 text-sm font-medium">1.5 ton split AC is back in stock</p>

@@ -669,11 +669,11 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "ai-automation-for-startups",
-    tag: "AI / Startups",
-    title: "AI Automation for Startups",
+    slug: "ai-automation-for-tech",
+    tag: "AI / Technology",
+    title: "AI Automation for tech companies",
     description:
-      "We help early-stage startups automate operations with AI agents — cutting costs and shipping faster without enterprise pricing or bloat.",
+      "We help companies automate operations with AI agents, cutting costs and shipping faster.",
     longDescription:
       "Startups move fast but get bogged down by repetitive tasks that don't need a human. We build AI automation pipelines tailored to your stack — from customer onboarding flows to internal ops. No bloat, no enterprise pricing. Just focused automation that buys your team back hours every week.",
     industry: "Startups",

@@ -16,6 +16,15 @@ const display = Manrope({ subsets: ["latin"], weight: ["600", "700"] });
 
 const CALENDLY = "https://calendly.com/abhishekrishna/15min";
 
+const WA_NUMBER = "917001865606"; // country code + number, no + or spaces
+const TG_USER = "@pswide";
+const MSG = encodeURIComponent(
+  "Hi Voidcore, I'd like to see it on my own data / get a demo."
+);
+
+const WHATSAPP = `https://wa.me/${WA_NUMBER}?text=${MSG}`;
+const TELEGRAM = `https://t.me/${TG_USER}?text=${MSG}`;
+
 const STUDIO_URL = "https://app.voidcore.in/";
 
 // TODO: add your photo link here (e.g. "/abhishek.jpg" in /public, or a full URL).
@@ -1049,12 +1058,21 @@ export default function HeroModern() {
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
-              href={CALENDLY}
+              href={WHATSAPP}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               See it on your own data
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={TELEGRAM}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold border border-black/15 dark:border-white/20 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Message on Telegram
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a

@@ -10,6 +10,8 @@ import Work from "@/components/sections/work";
 import CareersSection from "@/components/careers";
 import { ArrowUpRight, ArrowDown, Phone, Check, Bell } from "lucide-react";
 import { Manrope } from "next/font/google";
+import BotsSection from "@/components/sections/bots_card";
+
 
 // Headline + number font. Swap Manrope for any other next/font/google family.
 const display = Manrope({ subsets: ["latin"], weight: ["600", "700"] });
@@ -1213,6 +1215,7 @@ export default function HeroModern() {
       <Work />
       <BlogsSection />
       <Services />
+      <BotsSection />
       {/* <CareersSection /> */}
       <ContactSection />
       <Footer />

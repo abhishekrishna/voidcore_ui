@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Blog", href: "/#blog" },
   // { label: "Services", href: "#services" },
   { label: "Solutions", href: "/#solutions" },
+  { label: "Bots", href: "/#bots" },
   // { label: "Careers", href: "/#careers" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Contact", href: "/#contact" },
@@ -58,9 +59,9 @@ export default function Navbar() {
             ))}
 
             <span className="mx-1 text-black/15 dark:text-white/15 text-xs select-none">|</span>
-
+            <Link href="/bots">Bots</Link>
             {/* Stock Alert pill — Telegram stock alert bot */}
-            <Link
+            {/* <Link
               href={STOCK_ALERT_URL}
               target="_blank"
               rel="noreferrer"
@@ -79,7 +80,7 @@ export default function Navbar() {
                                shadow-sm">
                 free
               </span>
-            </Link>
+            </Link> */}
 
             {/* Studio pill — now with "New" badge */}
             <Link

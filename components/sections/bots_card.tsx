@@ -33,11 +33,12 @@ export default function BotsSection() {
                        transition-all duration-300"
           >
             <BotCover type={bot.cover} />
+            
 
             {/* Body */}
             <div className="flex flex-1 flex-col p-6">
               <p className="text-[10px] uppercase tracking-[0.18em] text-black/40 dark:text-white/40 mb-3">
-                {bot.name}
+                {bot.tag}
               </p>
               <h3 className="text-base font-semibold leading-snug mb-3 line-clamp-2">
                 {bot.title}
@@ -50,7 +51,7 @@ export default function BotsSection() {
                               border-t border-black/[0.06] dark:border-white/[0.06]">
                 <span className="text-xs font-medium text-black/40 dark:text-white/40
                                  group-hover:text-black dark:group-hover:text-white transition-colors">
-                  View bot
+                  View {bot.tag.toLowerCase()}
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-black/30 dark:text-white/30
                                          group-hover:text-black dark:group-hover:text-white transition-colors" />

@@ -2,6 +2,7 @@ export const bots = [
   {
     slug: "auto-buy-bot",
     cover: "cart",
+    tag:"Bot",
     name: "Auto-buy bot",
     title: "A shopping agent that books the deal before it's gone",
     summary: "Watches for your price and places the order for you.",
@@ -22,6 +23,7 @@ export const bots = [
   {
     slug: "stock-alert-bot",
     cover: "terminal",
+    tag: "Script",
     name: "Stock alert bot",
     title: "Know the moment it's back in stock",
     summary: "Checks an item on your timer and pings you on Telegram.",
@@ -42,6 +44,7 @@ export const bots = [
   {
     slug: "video-clipping-bot",
     cover: "clips",
+    tag: "Automation",
     name: "Clipping bot",
     title: "Long videos in, short clips out",
     summary: "Takes videos from Telegram, cuts clips and posts them to Instagram.",

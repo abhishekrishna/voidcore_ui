@@ -59,7 +59,7 @@ export default function Navbar() {
             ))}
 
             <span className="mx-1 text-black/15 dark:text-white/15 text-xs select-none">|</span>
-            <Link href="/bots">Bots</Link>
+            {/* <Link href="/bots">Bots</Link> */}
             {/* Stock Alert pill — Telegram stock alert bot */}
             {/* <Link
               href={STOCK_ALERT_URL}
